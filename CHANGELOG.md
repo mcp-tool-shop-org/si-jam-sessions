@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/). It stays below 1.0 until the product is 1.0.
 
+## [0.2.2] - 2026-12-01
+
+- docs(host): add archive-only trust boundary to Salamander notice (#12) (#23)
+
 ## [0.2.1] - 2026-09-29
 
 The same product as 0.2.0, published by Trusted Publishing so the registry copy carries a provenance
