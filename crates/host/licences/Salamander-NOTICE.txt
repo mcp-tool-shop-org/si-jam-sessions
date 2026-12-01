@@ -16,6 +16,11 @@ user's own cache, after checking the archive against the SHA-256 the host
 pins. The host decodes them, pitches them between sampled keys by
 resampling, and plays them; it does not alter the files.
 
+The SHA-256 check covers the downloaded archive, not the files it unpacks to
+afterward: a sample edited in the cache once it has unpacked, or a
+hand-written marker placed over other files, is not detected. The cache is
+the user's own directory; nothing outside it is affected.
+
 What the licence asks, and what the host does:
 - Credit the original author and name the licence with its URI, reasonably
   to the medium (section 4(b)). The host prints the credit above whenever the
