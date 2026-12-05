@@ -1,14 +1,15 @@
 # si-jam-sessions: how it works
 
-Mapped at 2026-11-12 from commit 4cb32a6 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit f1d902c by Atlas 1.28.0.
 
 ## What this is
 
 15 parts, mostly Rust (62 files), TypeScript (4), Python (3), shell (3), Astro (2), CSS (2) and JavaScript (1). Work enters through 8 doors; CI and Container each reach 8 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run host. engine-js and write-golden are commands built from crates/golden (nothing ships them).
 
-## What changed since 2026-11-11 (c3c787d)
+## What changed since 2026-11-12 (4cb32a6)
 
-Nothing structural changed since 2026-11-11; 1 file removed and 1 changed content.
+- .github/engines/javascriptcore-326367.txt is now read by .github/workflows/ci.yml.
+- 1 file added and 13 changed content, across 9 parts.
 
 ## What comes in
 
@@ -170,7 +171,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/, golden/, research/, the repository root, scores/ and site/; 20 writes with paths built at run time may land here.
+People write .github/, docs/, golden/, the repository root, scores/ and site/. The data in research/ is written by no code this map names; 20 writes with paths built at run time may land here.
 
 ## Where to start
 

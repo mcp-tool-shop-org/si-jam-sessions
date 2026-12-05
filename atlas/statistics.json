@@ -296,7 +296,7 @@
       },
       {
         "commits": 22,
-        "lines": 1304,
+        "lines": 1314,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -325,13 +325,13 @@
         "path": ".gitignore"
       },
       {
-        "commits": 6,
-        "lines": 214,
+        "commits": 7,
+        "lines": 218,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 19,
-        "lines": 2123,
+        "commits": 20,
+        "lines": 2135,
         "path": "Cargo.lock"
       },
       {
@@ -421,17 +421,17 @@
       },
       {
         "commits": 3,
-        "lines": 2873,
+        "lines": 2877,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 3,
-        "lines": 21140,
+        "lines": 21160,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 6,
-        "lines": 46,
+        "commits": 7,
+        "lines": 48,
         "path": "crates/golden/Cargo.toml"
       },
       {
@@ -475,8 +475,8 @@
         "path": "crates/golden/src/take.rs"
       },
       {
-        "commits": 9,
-        "lines": 122,
+        "commits": 10,
+        "lines": 124,
         "path": "crates/host/Cargo.toml"
       },
       {
@@ -495,8 +495,8 @@
         "path": "crates/host/licences/NOTICES.txt"
       },
       {
-        "commits": 2,
-        "lines": 64,
+        "commits": 3,
+        "lines": 69,
         "path": "crates/host/licences/Salamander-NOTICE.txt"
       },
       {
@@ -620,8 +620,8 @@
         "path": "crates/host/src/winmm.rs"
       },
       {
-        "commits": 7,
-        "lines": 50,
+        "commits": 8,
+        "lines": 52,
         "path": "crates/ingest/Cargo.toml"
       },
       {
@@ -640,8 +640,8 @@
         "path": "crates/ingest/tests/wasm_float_free.rs"
       },
       {
-        "commits": 8,
-        "lines": 58,
+        "commits": 9,
+        "lines": 60,
         "path": "crates/law/Cargo.toml"
       },
       {
@@ -735,8 +735,8 @@
         "path": "crates/law/tests/wasm_artifact.rs"
       },
       {
-        "commits": 7,
-        "lines": 53,
+        "commits": 8,
+        "lines": 55,
         "path": "crates/provenance/Cargo.toml"
       },
       {
@@ -810,8 +810,8 @@
         "path": "crates/provenance/src/tests.rs"
       },
       {
-        "commits": 5,
-        "lines": 19,
+        "commits": 6,
+        "lines": 21,
         "path": "crates/score-model/Cargo.toml"
       },
       {
@@ -985,13 +985,18 @@
         "path": "golden/entertainer.rows"
       },
       {
-        "commits": 4,
-        "lines": 40,
+        "commits": 1,
+        "lines": 37,
+        "path": "javascriptcore-326367.txt}"
+      },
+      {
+        "commits": 5,
+        "lines": 44,
         "path": "package-lock.json"
       },
       {
-        "commits": 4,
-        "lines": 72,
+        "commits": 5,
+        "lines": 74,
         "path": "package.json"
       },
       {
@@ -1110,8 +1115,8 @@
         "path": "site/audio.sha256"
       },
       {
-        "commits": 2,
-        "lines": 12208,
+        "commits": 3,
+        "lines": 14095,
         "path": "site/package-lock.json"
       },
       {
@@ -1265,11 +1270,26 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-11-12T07:27:16.590Z",
+  "generatedAt": "2026-12-05T18:45:55.950Z",
   "generatedFrom": {
-    "commit": "4cb32a6ec1a9075868e112b1fb9df1ce794265a1"
+    "commit": "f1d902cd743fa2182bcfb590bf09d6c97ff05b25"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
   },
   "pairs": [
+    {
+      "a": "Cargo.lock",
+      "b": "crates/host/Cargo.toml",
+      "either": 12,
+      "shared": 6,
+      "strength": 0.5
+    },
     {
       "a": "README.hi.md",
       "b": "README.ja.md",
@@ -1398,7 +1418,7 @@
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 49.5,
+    "appliedChangesetLimit": 49.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -1407,16 +1427,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-11-11T17:41:10-05:00",
-    "inScopeFiles": 198,
+    "headDate": "2026-12-05T13:24:56-05:00",
+    "inScopeFiles": 199,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 84,
+    "qualifyingCommits": 87,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-15T22:41:10.000Z",
+    "since": "2026-06-08T18:24:56.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
