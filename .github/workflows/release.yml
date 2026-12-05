@@ -16,6 +16,12 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+
+# Releases must run to completion; never cancel an in-flight publish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
