@@ -1,30 +1,43 @@
 # si-jam-sessions: how it works
 
-Mapped at 2026-12-05 from commit f1d902c by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit e13f8eb by Atlas 1.28.0.
 
 ## What this is
 
-15 parts, mostly Rust (62 files), TypeScript (4), Python (3), shell (3), Astro (2), CSS (2) and JavaScript (1). Work enters through 8 doors; CI and Container each reach 8 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run host. engine-js and write-golden are commands built from crates/golden (nothing ships them).
+16 parts, mostly Rust (64 files), TypeScript (4), Python (3), shell (3), Astro (2), CSS (2) and JavaScript (1). Work enters through 10 doors; CI and Container each reach 8 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run host. engine-js, fuzz_target_1 and write-golden are commands built from crates/golden and fuzz (nothing ships them).
 
-## What changed since 2026-11-12 (4cb32a6)
+## What changed since 2026-12-05 (f1d902c)
 
-- .github/engines/javascriptcore-326367.txt is now read by .github/workflows/ci.yml.
-- 1 file added and 13 changed content, across 9 parts.
+- fuzz now imports ingest.
+- fuzz now imports law.
+- fuzz now imports provenance.
+- CI's pull request trigger now also names `fuzz/**`.
+- CI's push trigger now also names `fuzz/**`.
+- CI now also runs crates/law/tests/fuzz_corpus.rs.
+- And 3 more changes to doors.
+- crates/ingest/ is now also read by fuzz/Cargo.toml.
+- crates/law/ is now also read by fuzz/Cargo.toml.
+- crates/provenance/ is now also read by fuzz/Cargo.toml.
+- And 5 more new writers and readers of places.
+- fuzz is a new part, drawn from `fuzz/**`.
+- 6 files added and 9 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request touching 11 paths; on a push to main touching 11 paths; or by hand. Runs .github/engines/verify.sh, crates/golden/src/bin/engine-js.rs, crates/golden/src/bin/write-golden.rs and 45 more; checks golden/battle-hymn-glm-5.3.golden, golden/battle-hymn-kimi-k3.golden, golden/entertainer.golden and 4 more.
+1. **CI.** On a pull request touching 12 paths; on a push to main touching 12 paths; or by hand. Runs .github/engines/verify.sh, crates/golden/src/bin/engine-js.rs, crates/golden/src/bin/write-golden.rs and 46 more; checks golden/battle-hymn-glm-5.3.golden, golden/battle-hymn-kimi-k3.golden, golden/entertainer.golden and 4 more.
 2. **Container.** On a pull request touching 9 paths; when a tag matching `v*` is pushed; or by hand. Runs crates/host/src/main.rs and docker/entrypoint.sh; packs Cargo.lock, Cargo.toml, crates/ and 2 more into an image.
 3. **Host (Windows).** On a pull request touching 5 paths; on a push to main touching 5 paths; or by hand. Runs crates/host/src/alloc_free.rs, crates/host/src/anchor.rs, crates/host/src/callback.rs and 16 more.
 4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-5. **Release.** When a tag matching `v*` is pushed. Runs no file this map can see.
-6. **host** (a command people run). Runs crates/host/src/main.rs.
-7. **engine-js** (a command built from crates/golden, which nothing ships). Runs crates/golden/src/bin/engine-js.rs.
-8. **write-golden** (a command built from crates/golden, which nothing ships). Runs crates/golden/src/bin/write-golden.rs.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 15 * * 6`), Saturday at 15:23 UTC; or by hand. Runs no file this map can see.
+6. **Release.** When a tag matching `v*` is pushed; or by hand. Runs no file this map can see.
+7. **host** (a command people run). Runs crates/host/src/main.rs.
+8. **engine-js** (a command built from crates/golden, which nothing ships). Runs crates/golden/src/bin/engine-js.rs.
+9. **fuzz_target_1** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/fuzz_target_1.rs.
+10. **write-golden** (a command built from crates/golden, which nothing ships). Runs crates/golden/src/bin/write-golden.rs.
 
 ## What happens through CI
 
-1. The workflow runs .github/engines/verify.sh in .github, 7 files in golden-harness, 19 files in host, crates/ingest/src/tests.rs and crates/ingest/tests/ in ingest, 12 files in law, and 7 files in 2 more parts; it checks golden/battle-hymn-glm-5.3.golden, golden/battle-hymn-kimi-k3.golden and golden/entertainer.golden in golden, crates/golden/src/lib.rs in golden-harness, crates/ingest/src/lib.rs in ingest, crates/law/src/lib.rs in law, and crates/provenance/src/lib.rs in provenance.
+1. The workflow runs .github/engines/verify.sh in .github, 7 files in golden-harness, 19 files in host, crates/ingest/src/tests.rs and crates/ingest/tests/ in ingest, 13 files in law, and 7 files in 2 more parts; it checks golden/battle-hymn-glm-5.3.golden, golden/battle-hymn-kimi-k3.golden and golden/entertainer.golden in golden, crates/golden/src/lib.rs in golden-harness, crates/ingest/src/lib.rs in ingest, crates/law/src/lib.rs in law, and crates/provenance/src/lib.rs in provenance.
    1. Inside crates/golden/src/bin/engine-js.rs, `main` does, in order:
       1. `lib.rs` (4 steps)
       2. `run.rs` (4 steps)
@@ -108,20 +121,24 @@ CI writes nothing this map can see.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
-**Release** runs no file this map can see, publishes to npm, and creates a GitHub release.
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
+**Release** runs no file this map can see and publishes to npm and creates a GitHub release on a tag push.
 
 **host** (a command people run) runs crates/host/src/main.rs and reaches golden-harness, ingest, law, provenance and score-model.
 
 **engine-js** (a command built from crates/golden, which nothing ships) runs crates/golden/src/bin/engine-js.rs and reaches ingest, law, provenance and score-model.
 
+**fuzz_target_1** (a command built from fuzz, which nothing ships) runs fuzz/fuzz_targets/fuzz_target_1.rs and reaches ingest, law, provenance and score-model.
+
 **write-golden** (a command built from crates/golden, which nothing ships) runs crates/golden/src/bin/write-golden.rs and reaches ingest, law, provenance and score-model.
 
 ## What breaks what
 
-- **score-model** is imported by 4 parts (golden-harness, host, ingest, law) and sits on the path of 6 doors.
-- **ingest** is imported by 2 parts (host, law) and sits on the path of 6 doors.
-- **law** is imported by 2 parts (golden-harness, host) and sits on the path of 6 doors.
-- **provenance** is imported by 2 parts (golden-harness, law) and sits on the path of 6 doors.
+- **score-model** is imported by 4 parts (golden-harness, host, ingest, law) and sits on the path of 7 doors.
+- **ingest** is imported by 3 parts (fuzz, host, law) and sits on the path of 7 doors.
+- **law** is imported by 3 parts (fuzz, golden-harness, host) and sits on the path of 7 doors.
+- **provenance** is imported by 3 parts (fuzz, golden-harness, law) and sits on the path of 7 doors.
 - **golden-harness** is imported by 1 part (host) and sits on the path of 6 doors.
 - **host** is imported by no other part and sits on the path of 4 doors.
 
@@ -146,14 +163,6 @@ Window: 180 days; a pair counts from 3 shared commits, since 5 source files reac
 golden-harness is tested only by the unit tests in its own files.
 
 host is tested only by the unit tests in its own files.
-
-ingest is tested only by the unit tests in its own files.
-
-law is tested only by the unit tests in its own files.
-
-provenance is tested only by the unit tests in its own files.
-
-score-model is tested only by the unit tests in its own files.
 
 docker holds only shell files, which this map does not read, so whether a test touches it cannot be seen.
 
