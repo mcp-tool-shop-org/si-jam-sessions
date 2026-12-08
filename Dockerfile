@@ -8,25 +8,18 @@
 # /opt/si-jam-sessions. Write output to a mounted path, not by changing
 # the working directory.
 #
-# The toolchain is whatever rust-toolchain.toml names.
+# The build image ships Rust 1.98.1 matching rust-toolchain.toml, pinned by
+# multi-arch manifest list digest so no unpinned bootstrap script is fetched.
 
-FROM debian:bookworm-slim AS build
+FROM rust:1.98.1-slim-bookworm@sha256:ff521445a372125ed4f76e1453a1f8098f2d05332d1601d30db1c1f62757e730 AS build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
-        curl \
         build-essential \
         pkg-config \
         libasound2-dev \
     && rm -rf /var/lib/apt/lists/*
-
-ENV RUSTUP_HOME=/usr/local/rustup \
-    CARGO_HOME=/usr/local/cargo \
-    PATH=/usr/local/cargo/bin:$PATH
-
-RUN curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs \
-    | sh -s -- -y --default-toolchain none --profile minimal
 
 WORKDIR /src
 COPY rust-toolchain.toml Cargo.toml Cargo.lock ./
@@ -35,7 +28,7 @@ RUN rustup show active-toolchain \
     && cargo build -p host --release --locked \
     && strip target/release/host
 
-FROM debian:bookworm-slim AS runtime
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS runtime
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -53,7 +46,7 @@ COPY scores /opt/si-jam-sessions/scores
 
 WORKDIR /opt/si-jam-sessions
 
-ARG VERSION=0.2.0
+ARG VERSION=0.2.2
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="si-jam-sessions" \
       org.opencontainers.image.description="Deterministic music host: render and grade a score without installing Rust." \

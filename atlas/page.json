@@ -10,7 +10,7 @@
   ],
   "breaks": [
     {
-      "doors": 6,
+      "doors": 7,
       "importedBy": [
         "golden-harness",
         "host",
@@ -23,8 +23,9 @@
       "partLabel": "score-model"
     },
     {
-      "doors": 6,
+      "doors": 7,
       "importedBy": [
+        "fuzz",
         "host",
         "law"
       ],
@@ -34,8 +35,9 @@
       "partLabel": "ingest"
     },
     {
-      "doors": 6,
+      "doors": 7,
       "importedBy": [
+        "fuzz",
         "golden-harness",
         "host"
       ],
@@ -45,8 +47,9 @@
       "partLabel": "law"
     },
     {
-      "doors": 6,
+      "doors": 7,
       "importedBy": [
+        "fuzz",
         "golden-harness",
         "law"
       ],
@@ -76,32 +79,111 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 6,
       "assigned": 0,
-      "changed": 13,
+      "changed": 9,
       "moved": 0,
-      "parts": 9,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": ".github/engines/javascriptcore-326367.txt is now read by .github/workflows/ci.yml.",
+        "kind": "import-added",
+        "sentence": "fuzz now imports ingest.",
         "subjects": [
-          ".github/engines/javascriptcore-326367.txt",
+          "fuzz",
+          "ingest"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "fuzz now imports law.",
+        "subjects": [
+          "fuzz",
+          "law"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "fuzz now imports provenance.",
+        "subjects": [
+          "fuzz",
+          "provenance"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI's pull request trigger now also names `fuzz/**`.",
+        "subjects": [
           ".github/workflows/ci.yml"
         ]
       },
       {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `fuzz/**`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs crates/law/tests/fuzz_corpus.rs.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "crates/law/tests/fuzz_corpus.rs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 3 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "crates/ingest/ is now also read by fuzz/Cargo.toml.",
+        "subjects": [
+          "crates/ingest/",
+          "fuzz/Cargo.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "crates/law/ is now also read by fuzz/Cargo.toml.",
+        "subjects": [
+          "crates/law/",
+          "fuzz/Cargo.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "crates/provenance/ is now also read by fuzz/Cargo.toml.",
+        "subjects": [
+          "crates/provenance/",
+          "fuzz/Cargo.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 5 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "part",
+        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "subjects": [
+          "fuzz"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "1 file added and 13 changed content, across 9 parts.",
+        "sentence": "6 files added and 9 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "4cb32a6ec1a9075868e112b1fb9df1ce794265a1",
-      "generatedAt": "2026-11-12T07:27:16.590Z"
+      "commit": "f1d902cd743fa2182bcfb590bf09d6c97ff05b25",
+      "generatedAt": "2026-12-05T18:45:55.950Z"
     },
     "unchanged": false
   },
@@ -187,9 +269,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 5 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "f1d902cd743fa2182bcfb590bf09d6c97ff05b25",
+  "commit": "e13f8eb15386ee3ee7b0411e24b1f43c4793a1e5",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly Rust (62 files), TypeScript (4), Python (3), shell (3), Astro (2), CSS (2) and JavaScript (1). Work enters through 8 doors; CI and Container each reach 8 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run host. engine-js and write-golden are commands built from crates/golden (nothing ships them).",
+  "derived": "16 parts, mostly Rust (64 files), TypeScript (4), Python (3), shell (3), Astro (2), CSS (2) and JavaScript (1). Work enters through 10 doors; CI and Container each reach 8 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run host. engine-js, fuzz_target_1 and write-golden are commands built from crates/golden and fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
@@ -237,7 +319,7 @@
         {
           "boundary": "law",
           "depth": 0,
-          "files": 18
+          "files": 19
         },
         {
           "boundary": "provenance",
@@ -289,6 +371,7 @@
         "crates/law/src/snapshot.rs",
         "crates/law/src/time.rs",
         "crates/law/src/wire.rs",
+        "crates/law/tests/fuzz_corpus.rs",
         "crates/law/tests/no_float.rs",
         "crates/law/tests/std_binding.rs",
         "crates/law/tests/wasm_artifact.rs",
@@ -300,13 +383,13 @@
         "crates/provenance/src/tests.rs",
         "crates/score-model/"
       ],
-      "runsCount": 48,
-      "runsMore": 45,
+      "runsCount": 49,
+      "runsMore": 46,
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a pull request touching 11 paths",
-        "on a push to main touching 11 paths",
+        "on a pull request touching 12 paths",
+        "on a push to main touching 12 paths",
         "or by hand"
       ]
     },
@@ -350,7 +433,7 @@
         {
           "boundary": "law",
           "depth": 0,
-          "files": 18
+          "files": 19
         },
         {
           "boundary": "provenance",
@@ -491,6 +574,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`23 15 * * 6`), Saturday at 15:23 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": ".github/workflows/release.yml",
       "id": ".github/workflows/release.yml",
       "landings": [],
@@ -501,12 +607,12 @@
       "runsCount": 0,
       "runsMore": 0,
       "sends": [
-        "publishes to npm",
-        "creates a GitHub release"
+        "publishes to npm and creates a GitHub release on a tag push"
       ],
       "stages": [],
       "triggers": [
-        "when a tag matching `v*` is pushed"
+        "when a tag matching `v*` is pushed",
+        "or by hand"
       ]
     },
     {
@@ -600,6 +706,54 @@
       ],
       "runs": [
         "crates/golden/src/bin/engine-js.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_target_1",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_target_1",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "ingest",
+          "depth": 1,
+          "files": 2
+        },
+        {
+          "boundary": "law",
+          "depth": 1,
+          "files": 14
+        },
+        {
+          "boundary": "provenance",
+          "depth": 1,
+          "files": 10
+        },
+        {
+          "boundary": "score-model",
+          "depth": 2,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_target_1.rs"
       ],
       "runsCount": 1,
       "runsMore": 0,
@@ -719,7 +873,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T18:45:55.950Z",
+  "generatedAt": "2026-12-08T07:43:45.107Z",
   "limits": [
     "2 imports could not be resolved: `crates/provenance/src/tests.rs` imports `LicenceRefusal::*`, twice.",
     "20 writes and 12 reads use paths built at run time and are not named here.",
@@ -731,6 +885,7 @@
     ".github": ".github",
     "docker": "docker",
     "docs": "docs",
+    "fuzz": "fuzz",
     "golden": "golden",
     "golden-harness": "golden-harness",
     "host": "host",
@@ -744,7 +899,7 @@
     "site": "the site",
     "tools": "tools"
   },
-  "parts": 15,
+  "parts": 16,
   "readers": [],
   "repo": "mcp-tool-shop-org/si-jam-sessions",
   "sequences": [
@@ -1371,24 +1526,20 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 46,
+  "testFiles": 47,
   "testedBy": {
     "golden-harness": 5,
     "host": 19,
-    "ingest": 1,
-    "law": 9,
-    "provenance": 6,
-    "score-model": 1,
+    "ingest": 2,
+    "law": 10,
+    "provenance": 7,
+    "score-model": 2,
     "tools": 0
   },
   "testedCodeParts": 7,
   "testedInside": [
     "golden-harness",
-    "host",
-    "ingest",
-    "law",
-    "provenance",
-    "score-model"
+    "host"
   ],
   "unnamedWrites": 20,
   "unread": [],
@@ -1408,10 +1559,6 @@
   "untestedNote": [
     "golden-harness is tested only by the unit tests in its own files.",
     "host is tested only by the unit tests in its own files.",
-    "ingest is tested only by the unit tests in its own files.",
-    "law is tested only by the unit tests in its own files.",
-    "provenance is tested only by the unit tests in its own files.",
-    "score-model is tested only by the unit tests in its own files.",
     "docker holds only shell files, which this map does not read, so whether a test touches it cannot be seen."
   ],
   "written": 0

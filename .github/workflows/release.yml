@@ -8,15 +8,25 @@
 # the law. It refuses a tag whose number is not the number in package.json
 # and in every crate.
 #
+# Immutable-release flow (org-wide Immutable Releases = All repositories):
+# 1. Pack the npm tarball and SHA256SUMS.txt, publish to npm with OIDC provenance.
+# 2. Generate a Sigstore / SLSA build-provenance bundle via actions/attest-build-provenance.
+# 3. Stage all release assets and the .sigstore.json bundle onto a --draft GitHub Release.
+# 4. Seal the immutable release at the end via `gh release edit "$TAG" --draft=false`.
+#
 # Compensators (PHASE-0): within 72 hours, `npm unpublish <name>@<version>`;
-# after that, `npm deprecate`. `gh release delete <tag>` removes the release
-# page. Deleting the tag does not unpublish npm.
+# after that, `npm deprecate`. Deleting the tag does not unpublish npm.
 name: Release
 
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Pack and verify only without publishing to npm or opening a release.'
+        type: boolean
+        default: true
 
 # Releases must run to completion; never cancel an in-flight publish.
 concurrency:
@@ -24,42 +34,52 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 jobs:
   npm:
-    name: Publish to npm and open the GitHub release
+    name: Pack and publish to npm
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
+      # Pin exact Node 26.14.0 (bundles npm 11.21.3 >= 11.5.0) for OIDC trusted
+      # publishing without an unpinned `npm install`.
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '26.14.0'
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
 
-      - name: Install npm >=11.5 in a sandbox for OIDC trusted publishing
+      - name: Require npm >= 11.5.0 for OIDC trusted publishing
         run: |
-          SANDBOX="$HOME/.npm-cli-sandbox"
-          mkdir -p "$SANDBOX"
-          pushd "$SANDBOX" >/dev/null
-          echo '{"name":"npm-cli-sandbox","version":"0.0.0","private":true}' > package.json
-          npm install --no-save --no-audit --no-fund --silent npm@latest
-          popd >/dev/null
-          echo "$SANDBOX/node_modules/.bin" >> "$GITHUB_PATH"
-          "$SANDBOX/node_modules/.bin/npm" --version
+          NPM_VERSION="$(npm --version)"
+          echo "node $(node --version), npm ${NPM_VERSION}"
+          if ! node -e 'const [maj, min] = process.argv[1].split(".").map(Number); process.exit(maj > 11 || (maj === 11 && min >= 5) ? 0 : 1)' "${NPM_VERSION}"; then
+            echo "::error::npm ${NPM_VERSION} cannot run OIDC trusted publishing (needs >= 11.5.0)."
+            exit 1
+          fi
 
       - name: The tag, package.json and every crate name the same version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
           set -eu
           PKG_VERSION=$(node -p "require('./package.json').version")
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          echo "Tag: ${GITHUB_REF_NAME} → ${TAG_VERSION}"
+          if [ "${EVENT_NAME}" = "push" ]; then
+            TAG_VERSION="${REF_NAME#v}"
+          else
+            TAG_VERSION="${PKG_VERSION}"
+          fi
+          echo "Target version: ${TAG_VERSION}"
           echo "Package: ${PKG_VERSION}"
           if [ "${PKG_VERSION}" != "${TAG_VERSION}" ]; then
             echo "::error::Tag ${TAG_VERSION} does not match package.json version ${PKG_VERSION}"
@@ -73,18 +93,75 @@ jobs:
             fi
           done
 
-      - name: Pack dry-run
-        run: npm pack --dry-run
-
-      - name: Publish to npm with provenance
-        run: npm publish --provenance --access public
-
-      - name: GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Pack release tarball and checksums
         run: |
           set -eu
-          ver="${GITHUB_REF_NAME#v}"
+          rm -rf release-artifacts
+          mkdir -p release-artifacts
+          npm pack --ignore-scripts --pack-destination release-artifacts
+          (cd release-artifacts && sha256sum ./*.tgz > SHA256SUMS.txt)
+          ls -la release-artifacts
+
+      - name: Upload release artifacts for attestation
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-artifacts
+          path: release-artifacts/*
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish to npm with provenance
+        if: startsWith(github.ref, 'refs/tags/v') && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        run: npm publish --provenance --access public
+
+  release:
+    name: Attest, stage draft, and seal GitHub Release
+    needs: npm
+    if: startsWith(github.ref, 'refs/tags/v') && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-artifacts
+          path: release-artifacts
+
+      - name: Attest build provenance (SLSA / Sigstore)
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release-artifacts/*
+
+      - name: Stage Sigstore bundle
+        env:
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -eu
+          ver="${TAG#v}"
+          if [ -z "${BUNDLE_PATH}" ] || [ ! -f "${BUNDLE_PATH}" ]; then
+            echo "::error::actions/attest-build-provenance did not emit bundle-path ('${BUNDLE_PATH}')"
+            exit 1
+          fi
+          cp "${BUNDLE_PATH}" "release-artifacts/si-jam-sessions-${ver}.sigstore.json"
+          ls -la release-artifacts
+
+      - name: Stage draft GitHub Release and seal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -eu
+          ver="${TAG#v}"
           awk -v ver="$ver" '
             $0 ~ "^## \\[" ver "\\]" { flag=1; print; next }
             /^## \[/ { if (flag) exit }
@@ -94,11 +171,17 @@ jobs:
             echo "::error::CHANGELOG.md has no section for ${ver}"
             exit 1
           fi
-          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            echo "release ${GITHUB_REF_NAME} already exists"
-          else
-            gh release create "${GITHUB_REF_NAME}" \
-              --title "si-jam-sessions ${GITHUB_REF_NAME}" \
-              --notes-file "$RUNNER_TEMP/notes.md" \
-              --verify-tag
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "::error::release ${TAG} already exists; refusing to mutate an immutable release"
+            exit 1
           fi
+          gh release create "${TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --draft \
+            --verify-tag \
+            --title "si-jam-sessions ${TAG}" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            release-artifacts/*
+          gh release edit "${TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --draft=false

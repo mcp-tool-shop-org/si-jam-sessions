@@ -11,7 +11,7 @@ There is no earlier release than 0.1.0.
 
 ## Reporting a vulnerability
 
-Email **64996768+mcp-tool-shop@users.noreply.github.com** with:
+Report a vulnerability privately through [GitHub Private Vulnerability Reporting](https://github.com/mcp-tool-shop-org/si-jam-sessions/security/advisories/new) (preferred), or email **64996768+mcp-tool-shop@users.noreply.github.com** with:
 
 - what the vulnerability is;
 - the steps that reproduce it;

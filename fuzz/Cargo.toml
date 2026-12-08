@@ -1,0 +1,24 @@
+[package]
+name = "si-jam-sessions-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+ingest = { path = "../crates/ingest" }
+law = { path = "../crates/law" }
+provenance = { path = "../crates/provenance" }
+score-model = { path = "../crates/score-model" }
+
+[[bin]]
+name = "fuzz_target_1"
+path = "fuzz_targets/fuzz_target_1.rs"
+test = false
+doc = false
+bench = false

@@ -74,6 +74,7 @@ on:
       - rust-toolchain.toml
       - deny.toml
       - crates/**
+      - fuzz/**
       - scores/**
       - golden/**
       # The provenance tests check the Battle Hymn fixture against it.
@@ -88,6 +89,7 @@ on:
       - rust-toolchain.toml
       - deny.toml
       - crates/**
+      - fuzz/**
       - scores/**
       - golden/**
       - research/battle-hymn/evidence-manifest.json
@@ -391,7 +393,7 @@ jobs:
             spidermonkey) shell=spidermonkey@156.0.1 ;;
             javascriptcore) shell=javascriptcore@326367 ;;
           esac
-          npm install -g jsvu@3.0.5
+          npm install -g git+https://github.com/GoogleChromeLabs/jsvu.git#df6f0a46a7a111838bf30e67cba4670e1a0a857f --ignore-scripts # v3.0.5
           jsvu --os=linux64 "$shell"
 
       # verify.sh, the engine manifests and the golden file.

@@ -7,3 +7,5 @@ site/node_modules/
 site/public/audio/
 .polyglot-cache.json
 __pycache__/
+fuzz/Cargo.lock
+fuzz/target/
