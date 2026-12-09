@@ -65,7 +65,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "fuzz",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -155,7 +155,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "law",
-      "qualifyingSourceCommits": 19,
+      "qualifyingSourceCommits": 20,
       "rebaseline": null
     },
     {
@@ -284,14 +284,19 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 2,
-        "lines": 22,
+        "commits": 3,
+        "lines": 23,
         "path": ".dockerignore"
       },
       {
         "commits": 1,
         "lines": 4,
         "path": ".gitattributes"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".github/dependabot.yml"
       },
       {
         "commits": 2,
@@ -314,13 +319,13 @@
         "path": ".github/engines/verify.sh"
       },
       {
-        "commits": 23,
-        "lines": 1316,
+        "commits": 24,
+        "lines": 1320,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 5,
-        "lines": 344,
+        "commits": 6,
+        "lines": 421,
         "path": ".github/workflows/docker.yml"
       },
       {
@@ -329,13 +334,13 @@
         "path": ".github/workflows/host-windows.yml"
       },
       {
-        "commits": 2,
-        "lines": 126,
+        "commits": 3,
+        "lines": 143,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 3,
-        "lines": 202,
+        "commits": 4,
+        "lines": 343,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -344,14 +349,19 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 3,
-        "lines": 15,
+        "commits": 4,
+        "lines": 17,
         "path": ".gitignore"
       },
       {
         "commits": 7,
         "lines": 218,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 61,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 20,
@@ -364,8 +374,8 @@
         "path": "Cargo.toml"
       },
       {
-        "commits": 2,
-        "lines": 136,
+        "commits": 3,
+        "lines": 153,
         "path": "Dockerfile"
       },
       {
@@ -399,8 +409,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 9,
-        "lines": 374,
+        "commits": 11,
+        "lines": 376,
         "path": "README.md"
       },
       {
@@ -419,8 +429,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 4,
-        "lines": 110,
+        "commits": 5,
+        "lines": 112,
         "path": "SECURITY.md"
       },
       {
@@ -429,28 +439,28 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 4,
-        "lines": 395,
+        "commits": 5,
+        "lines": 452,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 124,
+        "commits": 3,
+        "lines": 128,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 4,
-        "lines": 2841,
+        "commits": 5,
+        "lines": 3068,
         "path": "atlas/page.json"
       },
       {
-        "commits": 4,
-        "lines": 2965,
+        "commits": 5,
+        "lines": 3027,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 4,
-        "lines": 21520,
+        "commits": 5,
+        "lines": 22039,
         "path": "atlas/structure.json"
       },
       {
@@ -744,6 +754,11 @@
         "path": "crates/law/tests/common/mod.rs"
       },
       {
+        "commits": 1,
+        "lines": 220,
+        "path": "crates/law/tests/fuzz_corpus.rs"
+      },
+      {
         "commits": 5,
         "lines": 510,
         "path": "crates/law/tests/no_float.rs"
@@ -977,6 +992,16 @@
         "commits": 1,
         "lines": 47,
         "path": "docs/study-swarm/verification.md"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "fuzz/Cargo.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 45,
+        "path": "fuzz/fuzz_targets/fuzz_target_1.rs"
       },
       {
         "commits": 2,
@@ -1294,9 +1319,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-08T07:43:45.107Z",
+  "generatedAt": "2026-12-09T05:14:10.874Z",
   "generatedFrom": {
-    "commit": "e13f8eb15386ee3ee7b0411e24b1f43c4793a1e5"
+    "commit": "931945158133a7ced2a62155237eebf3aec697eb"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1324,16 +1349,16 @@
     {
       "a": "README.hi.md",
       "b": "README.md",
-      "either": 6,
+      "either": 8,
       "shared": 4,
-      "strength": 0.666667
+      "strength": 0.5
     },
     {
       "a": "README.ja.md",
       "b": "README.md",
-      "either": 6,
+      "either": 8,
       "shared": 4,
-      "strength": 0.666667
+      "strength": 0.5
     },
     {
       "a": "crates/host/src/alloc_free.rs",
@@ -1451,16 +1476,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T09:56:45-05:00",
+    "headDate": "2026-12-08T03:31:56-05:00",
     "inScopeFiles": 205,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 90,
+    "qualifyingCommits": 92,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:56:45.000Z",
+    "since": "2026-06-11T08:31:56.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
