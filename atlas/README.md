@@ -1,26 +1,14 @@
 # si-jam-sessions: how it works
 
-Mapped at 2026-12-08 from commit e13f8eb by Atlas 1.28.0.
+Mapped at 2026-12-09 from commit 9319451 by Atlas 1.28.0.
 
 ## What this is
 
 16 parts, mostly Rust (64 files), TypeScript (4), Python (3), shell (3), Astro (2), CSS (2) and JavaScript (1). Work enters through 10 doors; CI and Container each reach 8 parts, and CI is followed because it comes first by name. It publishes to npm and a container image. It deploys a site to GitHub Pages. People run host. engine-js, fuzz_target_1 and write-golden are commands built from crates/golden and fuzz (nothing ships them).
 
-## What changed since 2026-12-05 (f1d902c)
+## What changed since 2026-12-08 (e13f8eb)
 
-- fuzz now imports ingest.
-- fuzz now imports law.
-- fuzz now imports provenance.
-- CI's pull request trigger now also names `fuzz/**`.
-- CI's push trigger now also names `fuzz/**`.
-- CI now also runs crates/law/tests/fuzz_corpus.rs.
-- And 3 more changes to doors.
-- crates/ingest/ is now also read by fuzz/Cargo.toml.
-- crates/law/ is now also read by fuzz/Cargo.toml.
-- crates/provenance/ is now also read by fuzz/Cargo.toml.
-- And 5 more new writers and readers of places.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 6 files added and 9 changed content, across 4 parts.
+Nothing structural changed since 2026-12-08; 12 files changed content.
 
 ## What comes in
 

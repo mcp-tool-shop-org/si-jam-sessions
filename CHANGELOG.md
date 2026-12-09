@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/). It stays below 1.0 until the product is 1.0.
 
+## [0.2.3] - 2026-12-08
+
+### Security & Hardening
+
+- **OpenSSF Scorecard & Best Practices**: Added the OpenSSF Scorecard workflow (`scorecard.yml`) and Best Practices passing badge, along with `CONTRIBUTING.md` and `SECURITY.md` updates (#27, #28, #29).
+- **Supply-chain & release pinning**: Hardened CI/container/Pages/release workflows with SHA-pinned actions and base image digests, Dependabot configuration, Atlas `1.28.0` pin + regenerated map, and immutable draft-and-seal GitHub Releases with SLSA/Sigstore build provenance (#25, #26, #28).
+- **Fuzzing & advisories**: Added the `cargo-fuzz` harness (`fuzz/`) with `fuzz_corpus` regression tests for SMF ingest and law invariants, and resolved HIGH npm advisories in `site/package-lock.json` (#24, #28).
+
 ## [0.2.2] - 2026-12-01
 
 - docs(host): add archive-only trust boundary to Salamander notice (#12) (#23)

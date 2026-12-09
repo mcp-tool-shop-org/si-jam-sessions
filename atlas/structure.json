@@ -302,7 +302,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "464b36d1ee949edb0dc11718cd4f8a872c1195d9e2c80edd0dd2f4bda3232c5e",
+          "hash": "2e09425c5d9cc81a93e5bb30e645e0a30284ea34e9527d49771d56b839c98b0a",
           "path": "crates/golden/Cargo.toml"
         },
         {
@@ -2959,7 +2959,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "9ad148c46b1b16ae9177fbb5222ecf55de225c3da614ec7cb427219ed8071867",
+          "hash": "740e7544544a114803eb4cf0d0a4b46a9974ebc21a9c7bf393f20c857b4de590",
           "path": "crates/host/Cargo.toml"
         },
         {
@@ -5638,7 +5638,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "ee3d2d49b59c962ca5993cc79a45eea207f9d299b1a4d11c07f54afeb35bc99b",
+          "hash": "479bc40177db5fc9864f63678be24435901ec58515977214e07847911a8cbce7",
           "path": "crates/ingest/Cargo.toml"
         },
         {
@@ -5763,7 +5763,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4e18625ea4856eab00c22db930c535d3038d92f44e1139e52d57499d247f34da",
+          "hash": "443830d91733e967fa2939f59edb3ce126b9969ba7c9c9ee44d51aeec6a5ef21",
           "path": "crates/law/Cargo.toml"
         },
         {
@@ -6467,7 +6467,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "57e94b8530a46e8da34b79cf5775400337c3331d020aba0abcd1eeb0dab76937",
+          "hash": "37e63835f9aedf9e9b8af546e1d3e09ad556f74e65560312be06ba43a1d28e47",
           "path": "crates/provenance/Cargo.toml"
         },
         {
@@ -7375,7 +7375,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "b8528312c4cf168b8a390a32a50249ecc918caae259481a1a1eb771aabeae989",
+          "hash": "93318e477f3ffe0e6f4278c948b868a84ded362e50f2905ff5377cb631c420c4",
           "path": "CHANGELOG.md"
         },
         {
@@ -7383,7 +7383,7 @@
           "path": "CONTRIBUTING.md"
         },
         {
-          "hash": "ee7a61989fe76fa870d00f7a71837babb22020ed492cd5d814c1973becc8ff42",
+          "hash": "8310f6967378199614e377b995edbad085692b5da80e7dfdc170ecfac6b1ce33",
           "path": "Cargo.lock"
         },
         {
@@ -7391,7 +7391,7 @@
           "path": "Cargo.toml"
         },
         {
-          "hash": "059e3f7fc3598b4c8f03ebd4627f45f0b6adb3b5cf92634ce2cfc49f4fbc4652",
+          "hash": "18df8be57395f5449cf7b599dc899006c7639a0a3b49620e8bc336b0b686eef1",
           "path": "Dockerfile"
         },
         {
@@ -7419,7 +7419,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "bb110051655e47089d8ccc04c2deace31f0ed8bbb545cc881c9d6e01bdebc7f8",
+          "hash": "c70597a0f083813c20d9b3efcf1a0fce4a55891a8f01b7e1abbb4f02c6fabbe4",
           "path": "README.md"
         },
         {
@@ -7447,11 +7447,11 @@
           "path": "deny.toml"
         },
         {
-          "hash": "58ca6ac40bd586e4b180ab174f6f9d2be10b253f31c424c3fe4a9d16c05fff4c",
+          "hash": "375ab2d63edb0679d68ca3228a00e8dbd2ab46c85772e2f319cb4293197be80c",
           "path": "package-lock.json"
         },
         {
-          "hash": "a5ff7af3bdb211b503dfaa4294a6c50b182dce712c0a8773e68191aa71d541e1",
+          "hash": "f01ef7c6e5fc4acb49b787b576bb3984079027b575d5c15b78b45e980723b80e",
           "path": "package.json"
         },
         {
@@ -7484,7 +7484,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "fee5a83844afb71b00f74d42aa29ab8e5a714ed956acf4fd85c3f20046a096c9",
+          "hash": "e839010f6873407c6901e85c9abb424c92c86e71f7a94c06758e75e81b41be70",
           "path": "crates/score-model/Cargo.toml"
         },
         {
@@ -10693,7 +10693,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "e13f8eb15386ee3ee7b0411e24b1f43c4793a1e5",
+    "commit": "931945158133a7ced2a62155237eebf3aec697eb",
     "tracked": 200
   },
   "landings": [
@@ -11195,7 +11195,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "0.2.2"
+      "version": "0.2.3"
     },
     {
       "name": "site",
@@ -11280,7 +11280,7 @@
       "name": "@si-jam-sessions/si-jam-sessions",
       "purl": "pkg:npm/%40si-jam-sessions/si-jam-sessions",
       "repository": "https://github.com/mcp-tool-shop-org/si-jam-sessions",
-      "version": "0.2.2"
+      "version": "0.2.3"
     }
   ],
   "submodules": [],

@@ -46,7 +46,7 @@ COPY scores /opt/si-jam-sessions/scores
 
 WORKDIR /opt/si-jam-sessions
 
-ARG VERSION=0.2.2
+ARG VERSION=0.2.3
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="si-jam-sessions" \
       org.opencontainers.image.description="Deterministic music host: render and grade a score without installing Rust." \
